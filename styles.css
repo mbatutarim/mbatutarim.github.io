@@ -30,7 +30,8 @@
   --ink: #000000;
   --mute: #4a4a4a;
   --rule: #000000;
-  --soft: #e4e4e4
+  --soft: #e4e4e4;
+  --side: #f2f2f0
 }
 
 * {
@@ -40,12 +41,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px
+  scroll-padding-top: 16px
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--side);
   color: var(--ink);
   font: 17px/1.5 "CMU Serif", "Latin Modern Roman", Georgia, serif;
   overflow-x: clip;
@@ -59,7 +60,18 @@ main.wrap {
   flex: 1;
   display: flex;
   flex-direction: column;
-  width: 100%
+  width: 100%;
+  max-width: 920px;
+  padding: 0 clamp(18px, 6vw, 72px);
+  background: var(--bg);
+  border-left: 1px solid var(--soft);
+  border-right: 1px solid var(--soft)
+}
+
+@media (max-width:920px) {
+  main.wrap {
+    border: 0
+  }
 }
 
 .wrap {
@@ -94,50 +106,6 @@ a:focus-visible {
 
   html {
     scroll-behavior: auto
-  }
-}
-
-.top {
-  border-bottom: 1px solid var(--soft)
-}
-
-.top .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  min-height: 60px;
-  padding-block: 8px
-}
-
-.brand {
-  font-weight: 700;
-  font-size: 19px;
-  text-decoration: none
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  font-variant: small-caps;
-  font-size: 17px
-}
-
-.nav a {
-  text-decoration: none;
-  padding: 6px 0;
-  border-bottom: 1px solid transparent
-}
-
-.nav a:hover {
-  border-bottom-color: var(--ink)
-}
-
-@media(max-width:600px) {
-  .nav {
-    gap: 0 16px
   }
 }
 
@@ -232,11 +200,6 @@ footer {
 }
 
 @media (min-width:721px) and (max-height:720px) {
-  .top .wrap {
-    min-height: 48px;
-    padding-block: 4px
-  }
-
   .intro {
     padding: 12px 0
   }
@@ -262,4 +225,27 @@ footer {
   background: currentColor;
   margin-left: .35em;
   vertical-align: 0
+}
+
+.last::after {
+  content: "";
+  display: table;
+  clear: both
+}
+
+.last .qed {
+  float: right;
+  margin-top: .45em
+}
+
+.ic {
+  width: 1em;
+  height: 1em;
+  margin-right: .35em;
+  vertical-align: -.14em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round
 }
