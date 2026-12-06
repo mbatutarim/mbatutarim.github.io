@@ -31,7 +31,8 @@
   --mute: #4a4a4a;
   --rule: #000000;
   --soft: #e4e4e4;
-  --side: #f2f2f0
+  --side: #ececec;
+  --edge: #e4e4e4
 }
 
 * {
@@ -64,8 +65,8 @@ main.wrap {
   max-width: 920px;
   padding: 0 clamp(18px, 6vw, 72px);
   background: var(--bg);
-  border-left: 1px solid var(--soft);
-  border-right: 1px solid var(--soft)
+  border-left: 1px solid var(--edge);
+  border-right: 1px solid var(--edge)
 }
 
 @media (max-width:920px) {
@@ -227,15 +228,8 @@ footer {
   vertical-align: 0
 }
 
-.last::after {
-  content: "";
-  display: table;
-  clear: both
-}
-
-.last .qed {
-  float: right;
-  margin-top: .45em
+.nw {
+  white-space: nowrap
 }
 
 .ic {
