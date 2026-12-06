@@ -48,7 +48,18 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 17px/1.5 "CMU Serif", "Latin Modern Roman", Georgia, serif;
-  overflow-x: clip
+  overflow-x: clip;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column
+}
+
+main.wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%
 }
 
 .wrap {
@@ -135,7 +146,8 @@ a:focus-visible {
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 36px;
   align-items: start;
-  padding: clamp(40px, 9vw, 96px) 0 12px
+  margin: auto 0;
+  padding: 32px 0
 }
 
 .photo {
@@ -209,8 +221,7 @@ a:focus-visible {
 }
 
 footer {
-  margin-top: 48px;
-  padding: 16px 0 40px;
+  padding: 14px 0 20px;
   border-top: 1px solid var(--soft);
   font-size: 15px;
   color: var(--mute);
@@ -218,4 +229,28 @@ footer {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 16px
+}
+
+@media (min-width:721px) and (max-height:720px) {
+  .top .wrap {
+    min-height: 48px;
+    padding-block: 4px
+  }
+
+  .intro {
+    padding: 12px 0
+  }
+
+  .intro p {
+    margin-bottom: 8px
+  }
+
+  .facts {
+    margin-top: 12px;
+    padding-top: 10px
+  }
+
+  footer {
+    padding: 8px 0 10px
+  }
 }
